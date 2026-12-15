@@ -1,39 +1,125 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AYUMI — Photo Map</title>
+<title>AYUMI — いいねのない地図</title>
+<meta name="description" content="AYUMI is a photo map with nothing to win. いいねのない地図。">
 <style>
-body{font-family:-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif;background:#F3EFE8;color:#33322F;margin:0;padding:24px 18px 64px;line-height:1.8}
-main{max-width:720px;margin:0 auto}
-h1{font-size:24px;letter-spacing:.04em;border-bottom:2px solid #5F7263;padding-bottom:10px}
-h2{font-size:18px;margin-top:32px;color:#43503f}
-h3{font-size:16px;margin-top:24px}
-p,li{font-size:15px}
-ul{padding-left:22px}
-a{color:#43503f}
-.lang{font-size:13px;margin-bottom:8px}
-footer{margin-top:48px;font-size:13px;color:#8A867E}
-
-h1{border:none;text-align:center;margin-top:48px}
-.center{text-align:center}
+:root{
+  --bg:#F3EFE8; --card:#FBF8F1; --ink:#33322F; --muted:#8A867E;
+  --sage:#5F7263; --sage-deep:#43503F; --line:#E4DCCB;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,'Hiragino Sans','Noto Sans JP','Segoe UI',sans-serif;
+  line-height:1.9; -webkit-font-smoothing:antialiased;
+}
+main{max-width:1020px; margin:0 auto; padding:0 24px}
+.lang-toggle{
+  position:absolute; top:20px; right:24px; font-size:13px; color:var(--muted);
+}
+.lang-toggle a{color:var(--muted); text-decoration:none}
+.lang-toggle a.on{color:var(--sage-deep); font-weight:600}
+.hero{text-align:center; padding:88px 0 8px}
+.hero .foot{width:46px; height:auto}
+.hero h1{
+  margin:18px 0 0; font-size:44px; font-weight:700;
+  letter-spacing:.42em; text-indent:.42em; color:var(--ink);
+}
+.hero .tag{margin:22px 0 0; font-size:19px; letter-spacing:.06em}
+.hero .sub{margin:6px 0 0; font-size:14px; color:var(--muted); letter-spacing:.04em}
+/* App Store バッジは公開後にここへ */
+.screens{
+  display:flex; gap:36px; justify-content:center; align-items:flex-start;
+  margin:64px 0 0; flex-wrap:wrap;
+}
+.shot{width:272px; text-align:center}
+.shot .frame{
+  border:1px solid var(--line); border-radius:34px; overflow:hidden;
+  background:#fff; box-shadow:0 18px 44px rgba(67,80,63,.14);
+}
+.shot img{display:block; width:100%; height:auto}
+.shot p{margin:18px 4px 0; font-size:14.5px; line-height:1.8}
+.shot p .en{display:block; font-size:12.5px; color:var(--muted); margin-top:2px}
+.decl{
+  max-width:640px; margin:96px auto 0; background:var(--card);
+  border:1px solid #EFE9DB; border-radius:20px; padding:36px 40px 30px;
+}
+.decl h2{margin:0 0 14px; font-size:16px; letter-spacing:.08em; color:var(--sage-deep); text-align:center}
+.decl ul{margin:0; padding:0; list-style:none}
+.decl li{font-size:14.5px; padding:7px 0; border-top:1px solid #EFE9DB}
+.decl li:first-child{border-top:none}
+.decl li b{font-weight:600}
+.decl .foot-note{margin:16px 0 0; font-size:13px; color:var(--muted); text-align:center}
+footer{
+  text-align:center; margin:80px 0 0; padding:0 0 56px;
+  font-size:13.5px; color:var(--muted); line-height:2.2;
+}
+footer a{color:var(--sage-deep); text-decoration:none; border-bottom:1px solid var(--line)}
+footer .pin{width:34px; height:auto; border-radius:9px; margin-bottom:14px}
+@media (max-width:640px){
+  .hero{padding-top:64px}
+  .hero h1{font-size:36px}
+  .screens{gap:44px; margin-top:52px}
+  .shot{width:min(300px,86vw)}
+  .decl{padding:30px 24px 24px; margin-top:72px}
+}
 </style>
 </head>
 <body>
+<div class="lang-toggle"><a href="?lang=ja" id="lg-ja">日本語</a> ／ <a href="?lang=en" id="lg-en">EN</a></div>
 <main>
-<h1>AYUMI</h1>
-<p class="center">A photo map with nothing to win.<br>いいねのない地図。</p>
-<p class="center"><a href="privacy.html">Privacy Policy</a> ／ <a href="privacy-ja.html">プライバシーポリシー</a><br>
-<a href="terms.html">Terms of Use</a> ／ <a href="terms-ja.html">利用規約</a></p>
-<p class="center">Contact: hello@ayumimap.com</p>
-<h2>What AYUMI doesn't do — on purpose</h2>
-<ul>
-<li><strong>No rankings.</strong> Your map is a record of your own steps, not a contest.</li>
-<li><strong>No view counts.</strong> We never show how many people saw or saved a pin — not even to its owner.</li>
-<li><strong>No pushy notifications.</strong> AYUMI never nags you to come back.</li>
-</ul>
-<p>作らないもの：ランキング、見られた回数の表示、催促の通知。AYUMIは競うための地図ではなく、自分の足跡の記録です。</p>
+  <section class="hero">
+    <img class="foot" src="assets/footprints.png" alt="">
+    <h1>AYUMI</h1>
+    <p class="tag" data-ja="いいねのない地図。" data-en="A photo map with nothing to win.">いいねのない地図。</p>
+    <p class="sub" data-ja="行った場所の写真が、自分の地図に育っていく。" data-en="The places you've been, growing into a map of your own.">行った場所の写真が、自分の地図に育っていく。</p>
+  </section>
+
+  <section class="screens">
+    <div class="shot">
+      <div class="frame"><img src="assets/screen-map.jpg" alt="AYUMI — map"></div>
+      <p><span data-ja="自分の地図が、育っていく。" data-en="Your own map, growing.">自分の地図が、育っていく。</span></p>
+    </div>
+    <div class="shot">
+      <div class="frame"><img src="assets/screen-pin.jpg" alt="AYUMI — pin"></div>
+      <p><span data-ja="ピンを開けば、その日の写真。" data-en="Tap a pin, relive the day.">ピンを開けば、その日の写真。</span></p>
+    </div>
+    <div class="shot">
+      <div class="frame"><img src="assets/screen-photo.jpg" alt="AYUMI — photo"></div>
+      <p><span data-ja="写真が主役。言葉はいらない。" data-en="Just photos. No words needed.">写真が主役。言葉はいらない。</span></p>
+    </div>
+  </section>
+
+  <section class="decl">
+    <h2 data-ja="作らないもの" data-en="What AYUMI doesn't do — on purpose">作らないもの</h2>
+    <ul>
+      <li data-ja="<b>ランキング。</b>競うための地図ではなく、自分の足跡の記録です。" data-en="<b>No rankings.</b> Your map is a record of your own steps, not a contest."><b>ランキング。</b>競うための地図ではなく、自分の足跡の記録です。</li>
+      <li data-ja="<b>見られた回数の表示。</b>誰に見られたかも、保存されたかも、本人にも出しません。" data-en="<b>No view counts.</b> We never show how many people saw or saved a pin — not even to its owner."><b>見られた回数の表示。</b>誰に見られたかも、保存されたかも、本人にも出しません。</li>
+      <li data-ja="<b>催促の通知。</b>戻ってきて、とは言いません。" data-en="<b>No pushy notifications.</b> AYUMI never nags you to come back."><b>催促の通知。</b>戻ってきて、とは言いません。</li>
+    </ul>
+  </section>
+
+  <footer>
+    <img class="pin" src="assets/logo-pin.jpg" alt=""><br>
+    <a href="privacy.html">Privacy Policy</a> ／ <a href="privacy-ja.html">プライバシーポリシー</a><br>
+    <a href="terms.html">Terms of Use</a> ／ <a href="terms-ja.html">利用規約</a><br>
+    Contact: <a href="mailto:hello@ayumimap.com">hello@ayumimap.com</a>
+  </footer>
 </main>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search).get('lang');
+  var lang = q || ((navigator.language || '').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en');
+  if (lang !== 'ja' && lang !== 'en') lang = 'en';
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-ja]').forEach(function(el){
+    el.innerHTML = el.getAttribute('data-' + lang);
+  });
+  document.getElementById('lg-' + lang).className = 'on';
+})();
+</script>
 </body>
 </html>
