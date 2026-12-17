@@ -36,19 +36,23 @@ h1{
   background:linear-gradient(96deg,#C3D4DA 0%,#D7E2E2 17%,#E3D3AC 19%,#EFE9DB 21%);
   box-shadow:0 18px 44px rgba(67,80,63,.12);
 }
-.map-inner{position:absolute; inset:0; transition:transform .8s ease}
+.map-inner{position:absolute; inset:0; transition:transform .8s ease, opacity .8s ease}
+.bg-map{position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity .8s ease}
+.map-wrap.far .bg-map{opacity:1}
+.map-wrap.far .map-inner{opacity:0}
+#pins{position:absolute; inset:0}
 .map-inner svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
 .pin{
   position:absolute; width:54px; height:54px; margin:-27px 0 0 -27px;
   border-radius:50%; padding:3px; background:#fff; cursor:pointer;
   border:2px solid var(--c,#5F7263);
   box-shadow:0 4px 14px rgba(51,50,47,.22);
-  transition:width .6s ease, height .6s ease, margin .6s ease, background .6s ease, padding .6s ease;
+  transition:width .6s ease, height .6s ease, margin .6s ease, background .6s ease, padding .6s ease, left .8s ease, top .8s ease;
 }
 .pin img{width:100%; height:100%; object-fit:cover; border-radius:50%; display:block; transition:opacity .4s ease}
-.map-wrap.far .pin{width:58px; height:58px; margin:-29px 0 0 -29px}
+.map-wrap.far .pin{width:40px; height:40px; margin:-20px 0 0 -20px}
 .map-wrap.far .pin.grain{
-  width:22px; height:22px; margin:-11px 0 0 -11px; padding:0;
+  width:16px; height:16px; margin:-8px 0 0 -8px; padding:0;
   background:var(--c,#5F7263); border-color:#fff; border-width:1.5px;
   box-shadow:0 1px 5px rgba(51,50,47,.25);
 }
@@ -125,6 +129,25 @@ h1{
   <p class="lead" data-ja="サンプルの地図です。写真は出していません。アカウントもいりません。" data-en="This is a sample map. No photos uploaded, no account needed.">サンプルの地図です。写真は出していません。アカウントもいりません。</p>
 
   <div class="map-wrap" id="map-wrap">
+    <svg class="bg-map" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
+      <rect width="400" height="500" fill="#EFE9DB"/>
+      <path d="M0,0 L64,0 C52,120 46,240 42,340 C39,410 38,460 38,500 L0,500 Z" fill="#C9D9DE"/>
+      <path d="M64,0 C52,120 46,240 42,340 C39,410 38,460 38,500" fill="none" stroke="#E3D3AC" stroke-width="5"/>
+      <g stroke="#FFFFFF" stroke-width="4" opacity=".7" fill="none">
+        <path d="M58,0 C50,130 45,260 43,500"/>
+        <path d="M96,0 C88,140 84,300 84,500"/>
+        <path d="M48,110 L400,92"/>
+        <path d="M44,210 L400,200"/>
+        <path d="M42,320 L400,318"/>
+        <path d="M40,425 L400,432"/>
+        <path d="M180,0 C176,160 174,330 176,500"/>
+        <path d="M268,0 C266,170 265,340 268,500"/>
+        <path d="M348,0 C347,180 347,350 349,500"/>
+      </g>
+      <text x="20" y="250" font-size="9" letter-spacing="3" fill="#7E97A1" transform="rotate(-86 20 250)" text-anchor="middle">SANTA MONICA BAY</text>
+      <text x="128" y="150" font-size="10" letter-spacing="2" fill="#A39C8D">Santa Monica</text>
+      <text x="108" y="330" font-size="10" letter-spacing="2" fill="#A39C8D">Venice</text>
+    </svg>
     <div class="map-inner" id="map-inner">
       <svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
         <defs>
@@ -150,8 +173,8 @@ h1{
         <text x="238" y="128" font-size="12" letter-spacing="2" fill="#A39C8D">Santa Monica</text>
         <text x="206" y="352" font-size="12" letter-spacing="2" fill="#A39C8D">Venice</text>
       </svg>
-      <div id="pins"></div>
     </div>
+    <div id="pins"></div>
     <button class="memory-pill" id="memory-pill" data-ja="忘れていた場所" data-en="A place you'd forgotten">忘れていた場所</button>
     <div class="frame-overlay" id="frame-overlay">
       <div class="frame-card" id="frame-card">
@@ -243,6 +266,7 @@ h1{
     sheet.className = 'sheet show';
     sheet.scrollIntoView({behavior:'smooth', block:'nearest'});
   }
+  var pinEls = [];
   PINS.forEach(function(pin){
     var b = document.createElement('button');
     b.className = 'pin' + (pin.grain ? ' grain' : '');
@@ -253,7 +277,16 @@ h1{
     b.innerHTML = '<img src="assets/demo/' + pin.img + '.jpg" alt="">';
     b.addEventListener('click', function(){ openSheet(pin); });
     pinsEl.appendChild(b);
+    pinEls.push({pin:pin, el:b});
   });
+  function placePins(factor){
+    pinEls.forEach(function(o){
+      var x = 38 + (o.pin.x - 38) * factor;
+      var y = 52 + (o.pin.y - 52) * factor;
+      o.el.style.left = x + '%';
+      o.el.style.top = y + '%';
+    });
+  }
   document.getElementById('sheet-close').addEventListener('click', function(){
     sheet.className = 'sheet';
   });
@@ -270,14 +303,17 @@ h1{
       if (z === 'far'){
         wrap.className = 'map-wrap far';
         inner.style.transform = 'scale(.68)';
+        placePins(.68);
         hint.textContent = T[lang].hintFar;
       } else if (z === 'near'){
         wrap.className = 'map-wrap';
         inner.style.transform = 'scale(1.35)';
+        placePins(1.22);
         hint.textContent = T[lang].hintNear;
       } else {
         wrap.className = 'map-wrap';
         inner.style.transform = 'scale(1)';
+        placePins(1);
         hint.textContent = T[lang].hintNormal;
       }
     });
