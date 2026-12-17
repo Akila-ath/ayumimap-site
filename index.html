@@ -89,15 +89,15 @@ footer .pin{width:34px; height:auto; border-radius:9px; margin-bottom:14px}
 
   <section class="screens">
     <div class="shot">
-      <div class="frame"><img src="assets/screen-map.jpg" alt="AYUMI — map"></div>
+      <div class="frame"><img src="assets/screen-map.jpg" data-ja-src="assets/screen-map.jpg" data-en-src="assets/screen-map-en.jpg" alt="AYUMI — map"></div>
       <p><span data-ja="自分の地図が、育っていく。" data-en="Your own map, growing.">自分の地図が、育っていく。</span></p>
     </div>
     <div class="shot">
-      <div class="frame"><img src="assets/screen-pin.jpg" alt="AYUMI — pin"></div>
+      <div class="frame"><img src="assets/screen-pin.jpg" data-ja-src="assets/screen-pin.jpg" data-en-src="assets/screen-pin-en.jpg" alt="AYUMI — pin"></div>
       <p><span data-ja="ピンを開けば、その日の写真。" data-en="Tap a pin, relive the day.">ピンを開けば、その日の写真。</span></p>
     </div>
     <div class="shot">
-      <div class="frame"><img src="assets/screen-photo.jpg" alt="AYUMI — photo"></div>
+      <div class="frame"><img src="assets/screen-photo.jpg" data-ja-src="assets/screen-photo.jpg" data-en-src="assets/screen-photo-en.jpg" alt="AYUMI — photo"></div>
       <p><span data-ja="写真が主役。言葉はいらない。" data-en="Just photos. No words needed.">写真が主役。言葉はいらない。</span></p>
     </div>
   </section>
@@ -129,6 +129,10 @@ footer .pin{width:34px; height:auto; border-radius:9px; margin-bottom:14px}
   });
   document.getElementById('lg-' + lang).className = 'on';
   document.getElementById('try-btn').href = 'demo.html?lang=' + lang;
+  document.title = lang === 'ja' ? 'AYUMI — いいねのない地図' : 'AYUMI — A photo map with nothing to win';
+  document.querySelectorAll('[data-ja-src]').forEach(function(img){
+    img.src = img.getAttribute('data-' + lang + '-src');
+  });
 })();
 </script>
 </body>

@@ -218,6 +218,7 @@ h1{
     el.innerHTML = el.getAttribute('data-' + lang);
   });
   document.getElementById('lg-' + lang).className = 'on';
+  document.title = lang === 'ja' ? 'AYUMI — デモ' : 'AYUMI — Demo';
   document.getElementById('back-top').href = 'index.html?lang=' + lang;
   document.getElementById('back-bottom').href = 'index.html?lang=' + lang;
 
