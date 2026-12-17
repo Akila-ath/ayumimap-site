@@ -37,7 +37,7 @@ h1{
   box-shadow:0 18px 44px rgba(67,80,63,.12);
 }
 .map-inner{position:absolute; inset:0; transition:transform .8s ease}
-.map-inner svg{position:absolute; inset:0; width:100%; height:100%}
+.map-inner svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
 .pin{
   position:absolute; width:54px; height:54px; margin:-27px 0 0 -27px;
   border-radius:50%; padding:3px; background:#fff; cursor:pointer;
@@ -46,9 +46,9 @@ h1{
   transition:width .6s ease, height .6s ease, margin .6s ease, background .6s ease, padding .6s ease;
 }
 .pin img{width:100%; height:100%; object-fit:cover; border-radius:50%; display:block; transition:opacity .4s ease}
-.map-wrap.far .pin{width:44px; height:44px; margin:-22px 0 0 -22px}
+.map-wrap.far .pin{width:58px; height:58px; margin:-29px 0 0 -29px}
 .map-wrap.far .pin.grain{
-  width:16px; height:16px; margin:-8px 0 0 -8px; padding:0;
+  width:22px; height:22px; margin:-11px 0 0 -11px; padding:0;
   background:var(--c,#5F7263); border-color:#fff; border-width:1.5px;
   box-shadow:0 1px 5px rgba(51,50,47,.25);
 }
@@ -133,18 +133,18 @@ h1{
             <stop offset="1" stop-color="#D7E2E2"/>
           </linearGradient>
         </defs>
-        <rect width="400" height="500" fill="#EFE9DB"/>
-        <path d="M0,0 L150,0 C120,120 105,220 92,320 C82,400 78,450 76,500 L0,500 Z" fill="url(#sea)"/>
-        <path d="M150,0 C120,120 105,220 92,320 C82,400 78,450 76,500" fill="none" stroke="#E3D3AC" stroke-width="7"/>
+        <rect x="-320" y="-320" width="1040" height="1140" fill="#EFE9DB"/>
+        <path d="M-320,-320 L175,-320 C138,40 112,200 96,320 C85,410 80,480 78,820 L-320,820 Z" fill="url(#sea)"/>
+        <path d="M175,-320 C138,40 112,200 96,320 C85,410 80,480 78,820" fill="none" stroke="#E3D3AC" stroke-width="7"/>
         <g stroke="#FFFFFF" stroke-width="5" opacity=".75" fill="none">
-          <path d="M150,0 C128,110 112,210 100,310 C90,395 86,448 84,500"/>
-          <path d="M196,0 C176,120 164,230 156,340 C150,420 148,465 148,500"/>
-          <path d="M120,90 L400,60"/>
-          <path d="M104,190 L400,168"/>
-          <path d="M94,300 L400,292"/>
-          <path d="M86,410 L400,420"/>
-          <path d="M262,0 C252,150 248,320 252,500"/>
-          <path d="M332,0 C326,160 324,330 330,500"/>
+          <path d="M168,-320 C140,40 118,200 104,310 C94,400 88,470 86,820"/>
+          <path d="M212,-320 C190,60 172,220 162,340 C154,430 150,520 150,820"/>
+          <path d="M110,90 L720,40"/>
+          <path d="M100,190 L720,160"/>
+          <path d="M92,300 L720,292"/>
+          <path d="M84,410 L720,428"/>
+          <path d="M262,-320 C254,80 248,320 252,820"/>
+          <path d="M332,-320 C328,90 324,330 330,820"/>
         </g>
         <text x="46" y="250" font-size="11" letter-spacing="3" fill="#7E97A1" transform="rotate(-84 46 250)" text-anchor="middle">SANTA MONICA BAY</text>
         <text x="238" y="128" font-size="12" letter-spacing="2" fill="#A39C8D">Santa Monica</text>
