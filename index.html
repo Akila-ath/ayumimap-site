@@ -30,6 +30,14 @@ main{max-width:1020px; margin:0 auto; padding:0 24px}
 }
 .hero .tag{margin:22px 0 0; font-size:19px; letter-spacing:.06em}
 .hero .sub{margin:6px 0 0; font-size:14px; color:var(--muted); letter-spacing:.04em}
+.try-btn{
+  display:inline-block; margin-top:26px; padding:9px 26px;
+  border:1px solid var(--sage); border-radius:999px;
+  color:var(--sage-deep); background:transparent;
+  font-size:14px; letter-spacing:.08em; text-decoration:none;
+  transition:background .25s ease;
+}
+.try-btn:hover{background:rgba(95,114,99,.10)}
 /* App Store バッジは公開後にここへ */
 .screens{
   display:flex; gap:36px; justify-content:center; align-items:flex-start;
@@ -76,6 +84,7 @@ footer .pin{width:34px; height:auto; border-radius:9px; margin-bottom:14px}
     <h1>AYUMI</h1>
     <p class="tag" data-ja="いいねのない地図。" data-en="A photo map with nothing to win.">いいねのない地図。</p>
     <p class="sub" data-ja="行った場所の写真が、自分の地図に育っていく。" data-en="The places you've been, growing into a map of your own.">行った場所の写真が、自分の地図に育っていく。</p>
+    <a class="try-btn" id="try-btn" href="demo.html" data-ja="触ってみる →" data-en="Try it →">触ってみる →</a>
   </section>
 
   <section class="screens">
@@ -119,6 +128,7 @@ footer .pin{width:34px; height:auto; border-radius:9px; margin-bottom:14px}
     el.innerHTML = el.getAttribute('data-' + lang);
   });
   document.getElementById('lg-' + lang).className = 'on';
+  document.getElementById('try-btn').href = 'demo.html?lang=' + lang;
 })();
 </script>
 </body>
