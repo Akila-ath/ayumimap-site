@@ -32,7 +32,8 @@ h1{
 .map-wrap{
   position:relative; margin:30px auto 0; max-width:560px;
   aspect-ratio:4/5; border:1px solid var(--line); border-radius:24px;
-  overflow:hidden; background:#EFE9DB;
+  overflow:hidden;
+  background:linear-gradient(96deg,#C3D4DA 0%,#D7E2E2 17%,#E3D3AC 19%,#EFE9DB 21%);
   box-shadow:0 18px 44px rgba(67,80,63,.12);
 }
 .map-inner{position:absolute; inset:0; transition:transform .8s ease}
@@ -268,7 +269,7 @@ h1{
       var z = btn.getAttribute('data-zoom');
       if (z === 'far'){
         wrap.className = 'map-wrap far';
-        inner.style.transform = 'scale(.94)';
+        inner.style.transform = 'scale(.68)';
         hint.textContent = T[lang].hintFar;
       } else if (z === 'near'){
         wrap.className = 'map-wrap';
