@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AYUMI — デモ</title>
-<meta name="description" content="AYUMI demo. A map without likes.">
+<meta name="description" content="AYUMI demo. A map without likes. Remember the places you had forgotten.">
 <style>
 :root{
   --bg:#F3EFE8; --card:#FBF8F1; --ink:#33322F; --muted:#8A867E;
@@ -22,7 +22,9 @@ header{
   padding:20px 0 4px; font-size:13px; color:var(--muted);
 }
 header a{color:var(--muted); text-decoration:none}
-header .logo{letter-spacing:.42em; text-indent:.42em; font-weight:700; color:var(--ink); font-size:15px}
+header .logo{display:flex; align-items:center; gap:2px; letter-spacing:.42em; font-weight:700; color:var(--ink); font-size:15px}
+header .logo img{height:30px; width:auto; display:block}
+header .logo span{transform:translateX(3.2px)}
 .lang-toggle a.on{color:var(--sage-deep); font-weight:600}
 h1{
   text-align:center; margin:34px 0 0; font-size:20px; font-weight:600;
@@ -121,11 +123,11 @@ h1{
 <main>
   <header>
     <a href="index.html" id="back-top">← ayumimap.com</a>
-    <span class="logo">AYUMI</span>
+    <span class="logo"><img src="assets/logo-pin.png" alt=""><span>AYUMI</span></span>
     <span class="lang-toggle"><a href="?lang=ja" id="lg-ja">日本語</a> ／ <a href="?lang=en" id="lg-en">EN</a></span>
   </header>
 
-  <h1 data-ja="忘れていた場所を、思い出す地図。" data-en="A map for remembering places you'd forgotten.">忘れていた場所を、思い出す地図。</h1>
+  <h1 data-ja="忘れていた場所を思い出す。" data-en="Remember the places you had forgotten.">忘れていた場所を思い出す。</h1>
   <p class="lead" data-ja="サンプルの地図です。写真は出していません。アカウントもいりません。" data-en="This is a sample map. No photos uploaded, no account needed.">サンプルの地図です。写真は出していません。アカウントもいりません。</p>
 
   <div class="map-wrap" id="map-wrap">
