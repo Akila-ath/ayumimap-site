@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AYUMI — いいねのない地図</title>
-<meta name="description" content="AYUMI is a photo map with nothing to win. いいねのない地図。">
+<meta name="description" content="AYUMI is a map without likes. いいねのない地図。">
 <style>
 :root{
   --bg:#F3EFE8; --card:#FBF8F1; --ink:#33322F; --muted:#8A867E;
@@ -82,7 +82,7 @@ footer .pin{width:34px; height:auto; border-radius:9px; margin-bottom:14px}
   <section class="hero">
     <img class="foot" src="assets/footprints.png" alt="">
     <h1>AYUMI</h1>
-    <p class="tag" data-ja="いいねのない地図。" data-en="A photo map with nothing to win.">いいねのない地図。</p>
+    <p class="tag" data-ja="いいねのない地図。" data-en="A map without likes.">いいねのない地図。</p>
     <p class="sub" data-ja="行った場所の写真が、自分の地図に育っていく。" data-en="The places you've been, growing into a map of your own.">行った場所の写真が、自分の地図に育っていく。</p>
     <a class="try-btn" id="try-btn" href="demo.html" data-ja="触ってみる →" data-en="Try it →">触ってみる →</a>
   </section>
@@ -129,7 +129,7 @@ footer .pin{width:34px; height:auto; border-radius:9px; margin-bottom:14px}
   });
   document.getElementById('lg-' + lang).className = 'on';
   document.getElementById('try-btn').href = 'demo.html?lang=' + lang;
-  document.title = lang === 'ja' ? 'AYUMI — いいねのない地図' : 'AYUMI — A photo map with nothing to win';
+  document.title = lang === 'ja' ? 'AYUMI — いいねのない地図' : 'AYUMI — A map without likes';
   document.querySelectorAll('[data-ja-src]').forEach(function(img){
     img.src = img.getAttribute('data-' + lang + '-src');
   });
